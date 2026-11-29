@@ -27,17 +27,15 @@
   #Banner-{{ section.id }}::after {
     opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
   }
-{%- endstyle -%}
 
-{%- if template.name == 'index' -%}
-  {%- style -%}
+  {%- if template.name == 'index' -%}
     #Banner-{{ section.id }} .banner__buttons > a.button:first-child {
       --buttons-radius: 6px;
       --buttons-radius-outset: calc(6px + var(--buttons-border-width, 0px));
       border-radius: 6px;
     }
-  {%- endstyle -%}
-{%- endif -%}
+  {%- endif -%}
+{%- endstyle -%}
 
 {%- liquid
   assign full_width = '100vw'
