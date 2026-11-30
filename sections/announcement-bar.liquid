@@ -1,6 +1,3 @@
-{{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
-{{ 'component-slider.css' | asset_url | stylesheet_tag }}
-
 {%- liquid
   assign social_icons = true
   if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
@@ -14,9 +11,36 @@
   endif
 -%}
 
+{%- if section.settings.enabled -%}
+{{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {% if social_icons %}
   {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
 {% endif %}
+
+{%- if section.settings.background_color != blank or section.settings.text_color != blank -%}
+  <style>
+    {%- if section.settings.background_color != blank -%}
+      #shopify-section-{{ section.id }} .utility-bar {
+        background: {{ section.settings.background_color }};
+      }
+    {%- endif -%}
+    {%- if section.settings.text_color != blank -%}
+      #shopify-section-{{ section.id }} .utility-bar,
+      #shopify-section-{{ section.id }} .announcement-bar__link,
+      #shopify-section-{{ section.id }} .announcement-bar__message,
+      #shopify-section-{{ section.id }} .slider-button {
+        color: {{ section.settings.text_color }};
+      }
+      #shopify-section-{{ section.id }} .announcement-bar__link:focus-visible {
+        outline-color: {{ section.settings.text_color }};
+      }
+    {%- endif -%}
+    #shopify-section-{{ section.id }} .announcement-bar__message {
+      overflow-wrap: anywhere;
+    }
+  </style>
+{%- endif -%}
 
 <div
   class="utility-bar color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator and section.blocks.size > 0 %} utility-bar--bottom-border{% elsif section.settings.show_line_separator and section.settings.show_social and social_icons%} utility-bar--bottom-border-social-only{% endif %}{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header-localization{% endif %}"
@@ -161,6 +185,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -171,6 +196,24 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable announcement bar",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Custom background colour",
+      "info": "Optional. Overrides the colour scheme. Keep text contrast at WCAG AA (4.5:1)."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Custom text colour",
+      "info": "Optional. Overrides the colour scheme."
+    },
     {
       "type": "checkbox",
       "id": "auto_rotate",
